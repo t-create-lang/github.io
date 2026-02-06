@@ -1,0 +1,58 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アクアシャワーレスキュー 360度ビュー</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .page-title {
+            width: 1000px;
+            margin: 30px auto 10px;
+            text-align: left;
+            font-size: 28px;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        #panorama {
+            width: 1000px;
+            height: 600px;
+            margin: 0 auto 30px;
+            border: 1px solid #ddd;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-title">
+    アクアシャワーレスキュー
+</div>
+
+<div id="panorama"></div>
+
+<script>
+pannellum.viewer('panorama', {
+    "type": "equirectangular",
+    "panorama": "Q360.jpg",
+    "autoLoad": true,
+    "hfov": 100,             // 初期表示のズーム（GronGの文字が見える位置）
+    "minHfov": 30,          // ズームインの限界（これ以上拡大できない）
+    "maxHfov": 140,         // ★ズームアウトの限界（数値を大きくするとより広く見えます）
+    "yaw": -168,            // GronGのロゴ位置
+    "pitch": -25,           // 足元方向
+    "horizonRoll": -17,       // 水平補正
+    "autoRotate": -1,       // 自動回転
+    "autoRotateInactivityDelay": 4000,
+    "orientationOnDeviceHelp": false,
+    "multiResMinHfov": 0.01
+});
+</script>
+
+</body>
+</html>
